@@ -44,12 +44,12 @@ import { RevealDirective } from '../directives/reveal';
     .block--alt { background: var(--paper-2); }
     .block__grid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
     .block__side { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 110px; }
-    .block__num { font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 10vw, 8rem); line-height: .85; color: rgba(213,108,56,.22); }
-    .block__icon { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--orange); font-size: 1.8rem; }
+    .block__num { font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 10vw, 8rem); line-height: .85; color: rgba(47,143,214,.22); }
+    .block__icon { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--accent); font-size: 1.8rem; }
     .block__main h2 { font-size: clamp(2rem, 4vw, 3rem); }
     .checks { list-style: none; padding: 0; margin: 2rem 0 2.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.5rem; }
     .checks li { padding-left: 1.8rem; position: relative; font-weight: 500; }
-    .checks li::before { content: ''; position: absolute; left: 0; top: 0.45rem; width: 12px; height: 12px; background: var(--orange); transform: rotate(45deg); }
+    .checks li::before { content: ''; position: absolute; left: 0; top: 0.45rem; width: 12px; height: 12px; background: var(--accent); transform: rotate(45deg); }
     @media (max-width: 800px) {
       .block__grid { grid-template-columns: 1fr; }
       .block__side { position: static; flex-direction: row; align-items: center; justify-content: space-between; }

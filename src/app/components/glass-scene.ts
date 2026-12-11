@@ -40,51 +40,32 @@ export class GlassSceneComponent implements AfterViewInit, OnDestroy {
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    camera.position.set(0, 0.4, 10);
+    camera.position.set(0, 0.2, 10.5);
 
-    const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.12, transmission: 0.92, thickness: 1.4, ior: 1.45, transparent: true, opacity: 0.95 });
-    const glassOrange = new THREE.MeshPhysicalMaterial({ color: 0xd56c38, roughness: 0.18, transmission: 0.7, thickness: 1.2, ior: 1.35, transparent: true, opacity: 0.95 });
-    const metal = new THREE.MeshStandardMaterial({ color: 0x1c1c1c, metalness: 1, roughness: 0.28 });
 
     const tree = new THREE.Group();
 
-    // Tronc
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.95, 2.8, 64, 1, true), glass);
-    trunk.position.y = -0.9;
-    tree.add(trunk);
-
-    // Branches : tubes métalliques jusqu'à des nœuds en verre
-    const branches: [number, number, number][] = [
-      [-2.4, 2.2, 0.4],
-      [2.2, 2.6, -0.5],
-      [-1.2, 3.1, -1.3],
-      [1.4, 3.0, 1.1],
-      [-3.0, 0.9, -0.2],
-      [3.1, 1.0, 0.3],
+    // Grappe de bulles en verre bleu (esthétique « cluster » de la référence)
+    const blue = new THREE.MeshPhysicalMaterial({ color: 0x7fc4ea, roughness: 0.12, transmission: 0.85, thickness: 1.6, ior: 1.42, transparent: true, opacity: 0.95 });
+    const deep = new THREE.MeshPhysicalMaterial({ color: 0x2f8fd6, roughness: 0.25, transmission: 0.5, thickness: 1.2, ior: 1.35, transparent: true, opacity: 0.9 });
+    const chrome = new THREE.MeshStandardMaterial({ color: 0xd9e2ea, metalness: 1, roughness: 0.14 });
+    const bubbles: [number, number, number, number][] = [
+      [0, 0, 0, 1.25], [-1.1, 0.5, 0.3, 0.9], [1.0, 0.7, -0.2, 0.95], [0.2, -1.0, 0.4, 0.85],
+      [-0.9, -0.8, -0.3, 0.7], [1.3, -0.5, 0.5, 0.65], [0.4, 1.4, -0.4, 0.6], [-0.2, 0.6, 1.0, 0.55],
     ];
-    branches.forEach(([x, y, z], i) => {
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0.6, 0),
-        new THREE.Vector3(x * 0.45, y * 0.6, z * 0.4),
-        new THREE.Vector3(x, y, z),
-      ]);
-      tree.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.12, 16, false), metal));
-      const node = new THREE.Mesh(new THREE.SphereGeometry(0.42 + (i % 2) * 0.12, 48, 48), i % 2 ? glassOrange : glass);
-      node.position.set(x, y, z);
-      tree.add(node);
+    bubbles.forEach(([x, y, z, r], i) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 64), i % 3 === 1 ? deep : blue);
+      m.position.set(x, y, z);
+      tree.add(m);
     });
 
-    // Couronne : grappes de sphères de verre
-    const crown: [number, number, number, number][] = [
-      [0, 2.6, 0, 1.3],
-      [-0.9, 1.9, 0.4, 0.8],
-      [0.9, 2.0, -0.3, 0.9],
-    ];
-    crown.forEach(([x, y, z, r]) => {
-      const s = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 64), glass);
-      s.position.set(x, y, z);
-      tree.add(s);
-    });
+    // Deux pinces chromées qui sortent du cluster
+    const clamp = (points: THREE.Vector3[]) => {
+      const curve = new THREE.CatmullRomCurve3(points);
+      return new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.09, 16, false), chrome);
+    };
+    tree.add(clamp([new THREE.Vector3(-3.4, 2.4, 0.2), new THREE.Vector3(-2.2, 1.6, 0.2), new THREE.Vector3(-1.0, 0.7, 0.2)]));
+    tree.add(clamp([new THREE.Vector3(3.6, -0.2, 0.2), new THREE.Vector3(2.4, -0.1, 0.2), new THREE.Vector3(1.1, 0.1, 0.2)]));
 
     scene.add(tree);
     scene.add(new THREE.AmbientLight(0xffffff, 0.35));

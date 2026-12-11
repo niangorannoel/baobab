@@ -70,12 +70,12 @@ import { RevealDirective } from '../directives/reveal';
     .head { margin-bottom: 3.5rem; max-width: 720px; }
     .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); counter-reset: none; }
     .steps li { background: var(--ink); padding: 2.2rem 1.8rem 2.6rem; }
-    .steps__n { font-family: var(--display); font-weight: 800; font-size: 3rem; color: var(--gold); line-height: 1; display: block; margin-bottom: 1.2rem; }
-    .steps h3 { color: #fff; font-size: 1.35rem; }
+    .steps__n { font-family: var(--display); font-weight: 800; font-size: 3rem; color: var(--accent-2); line-height: 1; display: block; margin-bottom: 1.2rem; }
+    .steps h3 { color: #ffffff; font-size: 1.35rem; }
     .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-    .values div { border-top: 2px solid var(--orange); padding-top: 1.4rem; }
+    .values div { border-top: 2px solid var(--accent); padding-top: 1.4rem; }
     .cta-line { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 4.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-    .cta-line p { font-family: var(--display); font-size: 1.8rem; text-transform: uppercase; font-weight: 700; color: var(--ink); margin: 0; }
+    .cta-line p { font-family: var(--display); font-size: 1.8rem; text-transform: none; font-weight: 700; color: var(--ink); margin: 0; }
     @media (max-width: 900px) {
       .split, .values { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr 1fr; }

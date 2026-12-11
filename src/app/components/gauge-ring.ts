@@ -18,13 +18,13 @@ import { SectorIcon } from '../data/sectors';
   `,
   styles: `
     :host { display: block; }
-    .gauge { position: relative; width: 100%; text-align: center; color: #fff; }
+    .gauge { position: relative; width: 100%; text-align: center; color: #ffffff; }
     svg { width: 100%; height: auto; aspect-ratio: 1; transform: rotate(-90deg); }
     circle { fill: none; stroke-width: 6; }
     .gauge__track { stroke: rgba(255,255,255,.22); }
-    .gauge__value { stroke: #fff; stroke-linecap: round; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) var(--delay, 0ms); }
+    .gauge__value { stroke: #ffffff; stroke-linecap: round; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) var(--delay, 0ms); }
     .gauge__icon { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); width: 40%; aspect-ratio: 1; display: grid; place-items: center; font-size: 1.5rem; }
-    p { margin: .4rem 0 0; font-size: .85rem; font-weight: 600; color: #fff; }
+    p { margin: .4rem 0 0; font-size: .85rem; font-weight: 600; color: #ffffff; }
   `,
 })
 export class GaugeRingComponent implements OnInit {

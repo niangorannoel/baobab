@@ -14,7 +14,7 @@ export const PROJECTS: Project[] = [
     year: '2023',
     desc: "Déploiement complet d'une infrastructure sécurisée pour un site industriel majeur.",
     tags: ['Vidéosurveillance', 'Pose de pylônes', 'Interconnexion de sites'],
-    hue: '#d56c38',
+    hue: '#2f8fd6',
   },
   {
     title: 'Projet TIETTO Minerals',
@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     year: '2023',
     desc: "Mise en place de l'infrastructure de communication pour un site d'extraction minière.",
     tags: ['Pylônes', 'Configuration radio', 'Infrastructure IT'],
-    hue: '#c5a059',
+    hue: '#9fd3ee',
   },
   {
     title: 'DataCenter Baobab',

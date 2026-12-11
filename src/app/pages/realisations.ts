@@ -19,7 +19,7 @@ import { RevealDirective } from '../directives/reveal';
       <div class="wrap grid">
         @for (p of projects; track p.title) {
           <article class="card" appReveal>
-            <div class="card__visual" [style.background]="'linear-gradient(135deg,' + p.hue + ' 0%, #141414 140%)'">
+            <div class="card__visual" [style.background]="'linear-gradient(135deg,' + p.hue + ' 0%, #0f1b26 140%)'">
               <span>{{ p.year }}</span>
             </div>
             <div class="card__body">
@@ -45,14 +45,14 @@ import { RevealDirective } from '../directives/reveal';
     .page-head { padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
     .page-head h1 { color: var(--ink); }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .card { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
     .card__visual { height: 240px; display: flex; align-items: flex-end; padding: 1.4rem; }
     .card__visual span { font-family: var(--display); font-weight: 800; font-size: 3rem; color: rgba(255,255,255,.85); line-height: 1; }
     .card__body { padding: 2rem 2.2rem 2.4rem; }
     .card__body .eyebrow { font-size: 0.8rem; margin-bottom: 0.5rem; }
     .card__body ul { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .cta-line { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
-    .cta-line p { font-family: var(--display); font-size: 1.8rem; text-transform: uppercase; font-weight: 700; color: var(--ink); margin: 0; }
+    .cta-line p { font-family: var(--display); font-size: 1.8rem; text-transform: none; font-weight: 700; color: var(--ink); margin: 0; }
     @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
   `,
 })

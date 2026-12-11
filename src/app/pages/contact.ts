@@ -77,18 +77,18 @@ import { SITE } from '../data/site';
     .layout { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 6vw, 5rem); }
     .info h3 { font-size: 1.6rem; }
     .info p { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 1.6rem; }
-    .info strong { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--orange-deep); font-size: .95rem; }
+    .info strong { font-family: var(--display); text-transform: none; letter-spacing: .1em; color: var(--accent-deep); font-size: .95rem; }
     .info a { color: var(--ink); text-decoration: none; font-weight: 500; }
-    .info a:hover { color: var(--orange); }
-    form { display: grid; gap: 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.5rem, 4vw, 2.6rem); }
+    .info a:hover { color: var(--accent); }
+    form { display: grid; gap: 1.2rem; background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.5rem, 4vw, 2.6rem); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
     label { display: grid; gap: 0.45rem; font-weight: 600; font-size: .92rem; color: var(--ink); }
     input, select, textarea { font: inherit; font-weight: 400; color: var(--ink); padding: 0.85rem 1rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(213,108,56,.15); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(47,143,214,.15); }
     textarea { resize: vertical; }
     small { color: #b3261e; font-weight: 500; }
     button[type='submit'] { justify-self: start; }
-    .success { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 6px; padding: 2.4rem; }
+    .success { background: #ffffff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 2.4rem; }
     .success h3 { font-size: 1.8rem; }
     @media (max-width: 800px) { .layout, .row { grid-template-columns: 1fr; } }
   `,
