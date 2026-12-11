@@ -3,42 +3,52 @@ import { RouterLink } from '@angular/router';
 import { SECTORS } from '../data/sectors';
 import { PROJECTS } from '../data/projects';
 import { SectorIconComponent } from '../components/sector-icon';
+import { GlassSceneComponent } from '../components/glass-scene';
+import { GaugeRingComponent } from '../components/gauge-ring';
+import { ContactCardComponent } from '../components/contact-card';
 import { RevealDirective } from '../directives/reveal';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, SectorIconComponent, RevealDirective],
+  imports: [RouterLink, SectorIconComponent, GlassSceneComponent, GaugeRingComponent, ContactCardComponent, RevealDirective],
   template: `
-    <!-- Hero -->
+    <!-- Hero : panneau biseauté, scène 3D en verre, anneaux animés -->
     <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow">Intégrateur industriel · Afrique de l'Ouest</p>
-          <h1>Des infrastructures <span>critiques</span> qui tiennent.</h1>
-          <p class="lead">
-            Nous concevons, installons et maintenons les systèmes qui font tourner l'industrie :
-            sécurité, télécoms, énergie, ERP et cybersécurité, d'un seul interlocuteur.
-          </p>
-          <div class="hero__actions">
-            <a routerLink="/expertises" class="btn btn--ghost">Nos expertises</a>
-            <a routerLink="/contact" class="btn btn--primary">Demander un devis</a>
+      <div class="stage">
+        <div class="stage__panel">
+          <div class="stage__scene"><app-glass-scene /></div>
+
+          <p class="stage__kicker">Intégrateur industriel · Afrique de l'Ouest</p>
+          <p class="stage__keys">Sécurisé<br />Connecté<br />Autonome</p>
+
+          <div class="stage__gauges">
+            <app-gauge-ring icon="security" label="Sécurité" [delay]="0" />
+            <app-gauge-ring icon="telecom" label="Télécoms" [delay]="200" />
+            <app-gauge-ring icon="energy" label="Énergie" [delay]="400" />
           </div>
+
+          <div class="stage__copy">
+            <h1>Infrastructures critiques, du terrain au numérique.</h1>
+            <p class="lead">Sécurité, télécoms, énergie, ERP et cybersécurité : un seul interlocuteur pour l'industrie.</p>
+            <div class="stage__actions">
+              <a routerLink="/expertises" class="btn btn--ghost btn--light">Nos expertises</a>
+              <a routerLink="/realisations" class="btn btn--solid">Réalisations</a>
+            </div>
+          </div>
+
+          <app-contact-card class="stage__card" />
         </div>
 
-        <aside class="hero__panel" aria-label="Nos cinq domaines">
-          <div class="hero__sun" aria-hidden="true"></div>
-          <ol>
-            @for (s of sectors; track s.id) {
-              <li>
-                <a [routerLink]="['/expertises']" [fragment]="s.id">
-                  <span class="num">{{ s.number }}</span>
-                  <app-sector-icon [name]="s.icon" />
-                  <span>{{ s.title }}</span>
-                </a>
-              </li>
-            }
-          </ol>
-        </aside>
+        <div class="pillars">
+          @for (s of pillars; track s.id; let i = $index) {
+            <article class="pillar" appReveal>
+              <span class="pillar__num">0{{ i + 1 }}</span>
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.summary }}</p>
+              <a [routerLink]="['/expertises']" [fragment]="s.id" class="more">Découvrir →</a>
+            </article>
+          }
+        </div>
       </div>
     </section>
 
@@ -136,19 +146,36 @@ import { RevealDirective } from '../directives/reveal';
     </section>
   `,
   styles: `
-    .hero { padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); overflow: hidden; }
-    .hero__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-    .hero h1 span { color: var(--orange); }
-    .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.2rem; }
-    .hero__panel { position: relative; background: var(--ink); color: #f5f1ea; padding: 2.4rem; border-radius: 6px; overflow: hidden; }
-    .hero__sun { position: absolute; width: 260px; height: 260px; right: -90px; top: -110px; border-radius: 50%; background: radial-gradient(circle, var(--orange) 0%, rgba(213,108,56,0.0) 70%); opacity: .9; }
-    .hero__panel ol { list-style: none; margin: 0; padding: 0; position: relative; }
-    .hero__panel li a { display: grid; grid-template-columns: 2.4rem 1.4rem 1fr; gap: 0.9rem; align-items: center; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.12); text-decoration: none; font-weight: 500; transition: color .2s, padding .2s; }
-    .hero__panel li a:hover { color: var(--gold); padding-left: 0.4rem; }
-    .hero__panel .num { font-family: var(--display); color: var(--gold); font-weight: 700; }
-    .hero__panel app-sector-icon { color: var(--orange); font-size: 1.3rem; }
+    .hero { padding: clamp(1.5rem, 3vw, 2.5rem) 0 0; }
+    .stage { width: min(1400px, 100% - 2rem); margin-inline: auto; }
+    .stage__panel {
+      position: relative; height: min(82vh, 780px); min-height: 600px; overflow: hidden; color: #fff;
+      background: linear-gradient(120deg, #c9c4bb 0%, #9d978d 30%, #d98a5c 70%, #d56c38 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 13% 100%, 0 84%);
+    }
+    .stage__scene { position: absolute; left: 22%; right: 14%; top: 0; bottom: 0; z-index: 1; }
+    .stage__kicker { position: absolute; top: 2.2rem; left: 2.2rem; margin: 0; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; z-index: 2; }
+    .stage__keys { position: absolute; top: 7.5rem; left: 2.2rem; margin: 0; font-weight: 600; font-size: .95rem; line-height: 1.35; z-index: 2; }
+    .stage__gauges { position: absolute; left: 2.2rem; top: 31%; display: flex; gap: .8rem; z-index: 2; }
+    .stage__gauges app-gauge-ring { width: 104px; }
+    .stage__copy { position: absolute; right: 3.5rem; bottom: 3rem; width: min(440px, 42%); z-index: 2; }
+    .stage__copy h1 { color: #fff; font-size: clamp(2.6rem, 4.6vw, 4.4rem); text-transform: uppercase; margin: 0 0 1rem; }
+    .stage__copy .lead { color: rgba(255,255,255,.92); font-size: 1rem; margin: 0 0 1.6rem; }
+    .stage__actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+    .stage__card { position: absolute; left: 3.5rem; bottom: 3rem; z-index: 3; }
+    .btn--light { color: #fff; border-color: rgba(255,255,255,.85); }
+    .btn--light:hover { background: #fff; color: var(--ink); border-color: #fff; }
+    .btn--solid { background: var(--ink); color: #fff; }
+    .btn--solid:hover { background: #000; }
 
-    .marquee { background: var(--orange); color: #fff; overflow: hidden; white-space: nowrap; padding: 1rem 0; }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: clamp(2rem, 4vw, 3rem); }
+    .pillar { padding: 0 2rem 0 0; margin-right: 2rem; border-right: 1px solid var(--line); }
+    .pillar:last-child { border-right: 0; margin-right: 0; }
+    .pillar__num { font-family: var(--display); font-weight: 800; font-size: 2.4rem; color: var(--orange); display: block; line-height: 1; margin-bottom: .6rem; }
+    .pillar h3 { font-size: 1.4rem; }
+    .pillar p { font-size: .95rem; }
+
+    .marquee { background: var(--orange); color: #fff; overflow: hidden; white-space: nowrap; padding: 1rem 0; margin-top: clamp(3rem, 6vw, 5rem); }
     .marquee__track { display: inline-flex; gap: 2.5rem; animation: slide 38s linear infinite; font-family: var(--display); font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
     .marquee__track span::after { content: '✳'; margin-left: 2.5rem; opacity: .7; }
     @keyframes slide { to { transform: translateX(-50%); } }
@@ -186,24 +213,33 @@ import { RevealDirective } from '../directives/reveal';
     .cta__btn:hover { background: #fff; color: var(--orange-deep); border-color: #fff; }
 
     @media (max-width: 960px) {
-      .hero__grid { grid-template-columns: 1fr; }
+      .stage__panel { min-height: 0; height: auto; display: flex; flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem 2.5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 97%); }
+      .stage__scene, .stage__gauges, .stage__keys, .stage__kicker, .stage__copy, .stage__card { position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; width: auto; transform: none; }
+      .stage__scene { height: 320px; }
+      .stage__copy h1 { font-size: 2.6rem; }
+      .stage__gauges { justify-content: center; }
+      .stage__card { margin-inline: auto; }
       .sector-grid { grid-template-columns: 1fr 1fr; }
       .why__grid { grid-template-columns: 1fr 1fr; }
+      .pillars { grid-template-columns: 1fr; gap: 2rem; }
+      .pillar { border-right: 0; padding: 0; margin: 0; }
     }
     @media (max-width: 640px) {
       .sector-grid, .projects, .why__grid { grid-template-columns: 1fr; }
       .sector--wide { grid-column: auto; }
+      .stage__gauges { flex-wrap: wrap; }
     }
   `,
 })
 export class HomePage {
   readonly sectors = SECTORS;
+  readonly pillars = SECTORS.slice(0, 3);
   readonly projects = PROJECTS.slice(0, 2);
   readonly marquee = ['Vidéosurveillance', 'Télécoms', 'Solaire', 'ERP', 'Cybersécurité', 'Infogérance'];
   readonly why = [
     { title: 'Un interlocuteur unique', text: "De l'étude au MCO, un seul chef de projet pour piloter sécurité, réseaux, énergie et IT." },
-    { title: 'Conçu pour les sites isolés', text: "Autonomie énergétique, liaisons radio et équipements dimensionnés pour des conditions réelles." },
-    { title: 'Maintenance réactive', text: "Des interventions rapides sur tout le territoire, avec des contrats de maintenance adaptés." },
+    { title: 'Conçu pour les sites isolés', text: 'Autonomie énergétique, liaisons radio et équipements dimensionnés pour des conditions réelles.' },
+    { title: 'Maintenance réactive', text: 'Des interventions rapides sur tout le territoire, avec des contrats de maintenance adaptés.' },
     { title: 'Sécurité de bout en bout', text: "De la protection physique des sites à la protection des données, le même niveau d'exigence." },
   ];
 }
